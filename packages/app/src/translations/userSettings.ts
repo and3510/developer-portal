@@ -21,15 +21,15 @@ export const userSettingsPtBR = createTranslationMessages({
     'pinToggle.switchTitles.unpin': 'Desafixar menu lateral',
     'pinToggle.switchTitles.pin': 'Fixar menu lateral',
     'pinToggle.ariaLabelTitle': 'Botão para fixar o menu lateral',
-    'identityCard.title': 'Identidade no Backstage',
-    'identityCard.noIdentityTitle': 'Sem identidade no Backstage',
+    'identityCard.title': 'Identidade no portal',
+    'identityCard.noIdentityTitle': 'Sem identidade no portal',
     'identityCard.userEntity': 'Entidade de usuário',
     'identityCard.ownershipEntities': 'Entidades de propriedade',
     'defaultProviderSettings.description':
       'Fornece autenticação para as APIs e identidades de {{provider}}',
     'emptyProviders.title': 'Nenhum provedor de autenticação',
     'emptyProviders.description':
-      'Você pode adicionar provedores de autenticação ao Backstage para se autenticar com eles.',
+      'Você pode adicionar provedores de autenticação ao portal para se autenticar com eles.',
     'emptyProviders.action.title':
       'Abra o app-config.yaml e faça as alterações destacadas abaixo:',
     'emptyProviders.action.readMoreButtonTitle': 'Saiba mais',

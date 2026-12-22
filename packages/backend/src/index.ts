@@ -9,6 +9,8 @@ backend.add(import('@backstage/plugin-app-backend'));
 backend.add(import('@backstage/plugin-scaffolder-backend'));
 // Ação util:calculate-time (usada com o campo TimerField nos templates)
 backend.add(timeActionModule);
+// Ações publish:github e github:* (criar repositório e fazer push nos templates)
+backend.add(import('@backstage/plugin-scaffolder-backend-module-github'));
 
 // auth plugin
 backend.add(import('@backstage/plugin-auth-backend'));

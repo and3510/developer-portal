@@ -12,7 +12,6 @@ import {
 import { RequirePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
 import { ScaffolderFieldExtensions } from '@backstage/plugin-scaffolder-react';
-import { UserSettingsPage } from '@backstage/plugin-user-settings';
 import {
   CatalogGraphPage,
   catalogGraphPlugin,
@@ -20,6 +19,9 @@ import {
 import { apis } from './apis';
 import { entityPage } from './components/catalog/EntityPage';
 import { Root } from './components/Root';
+import { CatalogPage } from './components/catalog/CatalogPage';
+import { SettingsPage } from './components/settings/SettingsPage';
+import { MapPage } from './components/map/MapPage';
 
 import {
   AlertDisplay,
@@ -96,7 +98,9 @@ const routes = (
   <FlatRoutes>
     {/* Redirecionamento inicial e Catálogo */}
     <Route path="/" element={<Navigate to="catalog" />} />
-    <Route path="/catalog" element={<CatalogIndexPage />} />
+    <Route path="/catalog" element={<CatalogIndexPage />}>
+      <CatalogPage />
+    </Route>
     <Route
       path="/catalog/:namespace/:kind/:name"
       element={<CatalogEntityPage />}
@@ -104,7 +108,10 @@ const routes = (
       {entityPage}
     </Route>
     <Route path="/catalog-graph" element={<CatalogGraphPage />} />
-    
+
+    {/* Mapa de aplicações: grafo clicável com as ligações entre elas */}
+    <Route path="/mapa" element={<MapPage />} />
+
     {/* Scaffolder com os campos customizados */}
     <Route path="/create" element={<ScaffolderPage />}>
       <ScaffolderFieldExtensions>
@@ -112,7 +119,7 @@ const routes = (
         <NomeNormalizadoFieldExtension />
       </ScaffolderFieldExtensions>
     </Route>
-    
+
     {/* Cadastro de projetos existentes (repositório com catalog-info.yaml) */}
     <Route
       path="/catalog-import"
@@ -124,7 +131,7 @@ const routes = (
     />
 
     {/* Configurações de usuário (necessário para logout/temas) */}
-    <Route path="/settings" element={<UserSettingsPage />} />
+    <Route path="/settings" element={<SettingsPage />} />
   </FlatRoutes>
 );
 

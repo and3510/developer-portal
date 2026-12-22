@@ -4,17 +4,21 @@ kind: Template
 metadata:
   name: exemplo-nodejs
   title: Exemplo Node.js
-  description: Template de exemplo que gera um serviço Node.js simples a partir da pasta ./content.
+  description: >-
+    Cria um serviço Node.js simples, publica num repositório novo do GitHub e
+    registra no catálogo, já ligado às aplicações e APIs que você escolher.
+  tags: [nodejs, github]
 spec:
   owner: user:guest
   type: service
 
-  # Parâmetros: geram o formulário na tela "Criar..."
+  # Parâmetros: geram o formulário na tela "Criar..." (uma etapa por item)
   parameters:
     - title: Informações do serviço
       required:
         - formStartTime
         - name
+        - owner
       properties:
         formStartTime:
           title: Início do formulário
@@ -32,6 +36,72 @@ spec:
           pattern: '^[a-z0-9-]+$'
           patternErrorMessage: O nome deve conter apenas letras minúsculas, números e hífen (-).
 
+        description:
+          title: Descrição
+          type: string
+          description: Uma frase sobre o que o serviço faz
+
+        owner:
+          title: Responsável
+          type: string
+          description: Time ou pessoa responsável pelo serviço
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter:
+              kind: [Group, User]
+
+    - title: Ligações com outras aplicações
+      description: >-
+        Escolha com o que este serviço se relaciona. As ligações aparecem no
+        Mapa e no grafo de relações do catálogo.
+      properties:
+        system:
+          title: Sistema
+          type: string
+          description: Sistema (produto) do qual o serviço faz parte
+          ui:field: EntityPicker
+          ui:options:
+            allowArbitraryValues: false
+            catalogFilter:
+              kind: System
+
+        dependsOn:
+          title: Depende de
+          type: array
+          description: Aplicações e recursos (bancos, filas...) que este serviço usa
+          ui:field: MultiEntityPicker
+          ui:options:
+            catalogFilter:
+              kind: [Component, Resource]
+
+        consumesApis:
+          title: Consome APIs
+          type: array
+          description: APIs de outras aplicações que este serviço chama
+          ui:field: MultiEntityPicker
+          ui:options:
+            catalogFilter:
+              kind: API
+
+    - title: Repositório
+      required:
+        - repoUrl
+      properties:
+        repoUrl:
+          title: Local do repositório
+          type: string
+          description: Dono (usuário ou organização) e nome do repositório novo no GitHub
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
+        repoVisibility:
+          title: Visibilidade
+          type: string
+          default: private
+          enum: [private, internal, public]
+          enumNames: [Privado, Interno (organização), Público]
+
   # Passos executados no backend do scaffolder.
   steps:
     - id: fetch-base
@@ -41,14 +111,33 @@ spec:
         url: ./content
         values:
           name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          system: ${{ parameters.system }}
+          dependsOn: ${{ parameters.dependsOn }}
+          consumesApis: ${{ parameters.consumesApis }}
+          repoUrl: ${{ parameters.repoUrl }}
 
-    # Mostra os arquivos gerados no log da tarefa. Para publicar num repositório,
-    # instale o módulo do seu provedor (ex.: publish:github) e troque este passo.
-    - id: log
-      name: Listar arquivos gerados
-      action: debug:log
+    # Cria o repositório no GitHub e faz o push dos arquivos gerados.
+    # Precisa de GITHUB_TOKEN (ver .env.example e a seção integrations do app-config).
+    - id: publish
+      name: Publicar no GitHub
+      action: publish:github
       input:
-        listWorkspace: true
+        repoUrl: ${{ parameters.repoUrl }}
+        description: ${{ parameters.description }}
+        defaultBranch: main
+        repoVisibility: ${{ parameters.repoVisibility }}
+        gitCommitMessage: 'Criação inicial pelo Portal Dev'
+
+    # Registra o catalog-info.yaml do repositório novo: a aplicação aparece no
+    # catálogo e no Mapa com as ligações escolhidas no formulário.
+    - id: register
+      name: Registrar no catálogo
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps['publish'].output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
 
     - id: calculate-total-time
       name: Calcular tempo total
@@ -57,8 +146,14 @@ spec:
         startTime: ${{ parameters.formStartTime }}
 
   output:
+    links:
+      - title: Repositório
+        url: ${{ steps['publish'].output.remoteUrl }}
+      - title: Abrir no catálogo
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}
     text:
       - title: Resultado
         content: |
-          Arquivos de **${{ parameters.name }}** gerados em
-          ${{ steps['calculate-total-time'].output.totalTimeSeconds }} segundos.
+          **${{ parameters.name }}** foi criado no GitHub e registrado no
+          catálogo em ${{ steps['calculate-total-time'].output.totalTimeSeconds }} segundos.

@@ -33,10 +33,11 @@ export const catalogImportPtBR = createTranslationMessages({
     'importStepper.multipleLocations.description':
       'Locais encontrados: {{length, number}}',
     'importStepper.noLocation.title': 'Criar Pull Request',
-    'importStepper.noLocation.createPr.detailsTitle': 'Detalhes do Pull Request',
+    'importStepper.noLocation.createPr.detailsTitle':
+      'Detalhes do Pull Request',
     'importStepper.noLocation.createPr.titleLabel': 'Título do Pull Request',
     'importStepper.noLocation.createPr.titlePlaceholder':
-      'Adiciona os arquivos de descrição do catálogo do Backstage',
+      'Adiciona os arquivos de descrição do catálogo do portal',
     'importStepper.noLocation.createPr.bodyLabel': 'Descrição do Pull Request',
     'importStepper.noLocation.createPr.bodyPlaceholder':
       'Um texto descritivo (aceita Markdown)',
@@ -49,7 +50,8 @@ export const catalogImportPtBR = createTranslationMessages({
     'importStepper.noLocation.createPr.ownerLoadingText': 'Carregando grupos…',
     'importStepper.noLocation.createPr.ownerHelperText':
       'Escolha um responsável da lista ou informe um grupo ou usuário',
-    'importStepper.noLocation.createPr.ownerErrorHelperText': 'campo obrigatório',
+    'importStepper.noLocation.createPr.ownerErrorHelperText':
+      'campo obrigatório',
     'importStepper.noLocation.createPr.ownerLabel': 'Responsável',
     'importStepper.noLocation.createPr.ownerPlaceholder': 'meu-grupo',
     'importStepper.noLocation.createPr.codeownersHelperText':
@@ -83,8 +85,10 @@ export const catalogImportPtBR = createTranslationMessages({
       'O endereço é de um repositório {{integrationType}}, mas não foi encontrado um {{catalogFilename}}. Use este formulário para abrir um Pull Request que cria o arquivo.',
     'stepPrepareCreatePullRequest.nextButtonText': 'Criar PR',
     'stepPrepareCreatePullRequest.previewPr.title': 'Prévia do Pull Request',
-    'stepPrepareCreatePullRequest.previewPr.subheader': 'Criar um novo Pull Request',
-    'stepPrepareCreatePullRequest.previewCatalogInfo.title': 'Prévia das entidades',
+    'stepPrepareCreatePullRequest.previewPr.subheader':
+      'Criar um novo Pull Request',
+    'stepPrepareCreatePullRequest.previewCatalogInfo.title':
+      'Prévia das entidades',
     'stepPrepareSelectLocations.locations.description':
       'Selecione um ou mais locais do seu repositório:',
     'stepPrepareSelectLocations.locations.selectAll': 'Selecionar todos',

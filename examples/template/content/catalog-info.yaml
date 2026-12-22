@@ -2,7 +2,29 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: ${{ values.name | dump }}
+  {%- if values.description %}
+  description: ${{ values.description | dump }}
+  {%- endif %}
+  annotations:
+    github.com/project-slug: ${{ values.repoUrl | projectSlug | dump }}
 spec:
   type: service
-  owner: user:guest
+  owner: ${{ values.owner | dump }}
   lifecycle: experimental
+  {%- if values.system %}
+  system: ${{ values.system | dump }}
+  {%- endif %}
+  # Ligações com outras aplicações (aparecem no Mapa e no grafo de relações).
+  # Para ligar mais coisas depois, edite estas listas e faça commit.
+  {%- if values.dependsOn and values.dependsOn | length %}
+  dependsOn:
+    {%- for ref in values.dependsOn %}
+    - ${{ ref | dump }}
+    {%- endfor %}
+  {%- endif %}
+  {%- if values.consumesApis and values.consumesApis | length %}
+  consumesApis:
+    {%- for ref in values.consumesApis %}
+    - ${{ ref | dump }}
+    {%- endfor %}
+  {%- endif %}

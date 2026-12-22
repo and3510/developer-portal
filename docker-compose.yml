@@ -22,6 +22,7 @@ services:
       POSTGRES_PORT: "5432"
       POSTGRES_USER: ${POSTGRES_USER:-backstage}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
 
   postgres:
     image: postgres:14

@@ -14,7 +14,8 @@ export const catalogReactPtBR = createTranslationMessages({
     'entityProcessingStatusPicker.title': 'Processamento',
     'entityTagPicker.title': 'Tags',
     'entityPeekAheadPopover.title': 'Abra a entidade para ver todas as tags.',
-    'entityPeekAheadPopover.emailCardAction.title': 'Enviar e-mail para {{email}}',
+    'entityPeekAheadPopover.emailCardAction.title':
+      'Enviar e-mail para {{email}}',
     'entityPeekAheadPopover.emailCardAction.ariaLabel': 'E-mail',
     'entityPeekAheadPopover.entityCardActionsTitle': 'Mostrar detalhes',
     'entitySearchBar.placeholder': 'Pesquisar',
@@ -70,7 +71,7 @@ export const catalogReactPtBR = createTranslationMessages({
     'unregisterEntityDialog.deleteEntitySuccessMessage':
       'Entidade {{entityName}} removida',
     'unregisterEntityDialog.bootstrapState.title':
-      'Não é possível cancelar o registro desta entidade, pois ela vem de uma configuração protegida do Backstage (localização "{{location}}"). Se acredita que isso é um erro, entre em contato com o responsável pelo {{appTitle}}.',
+      'Não é possível cancelar o registro desta entidade, pois ela vem de uma configuração protegida do portal (localização "{{location}}"). Se acredita que isso é um erro, entre em contato com o responsável pelo {{appTitle}}.',
     'unregisterEntityDialog.bootstrapState.advancedDescription':
       'Você pode excluir a própria entidade do catálogo. Faça isso apenas se souber que o arquivo do catálogo foi apagado ou movido da localização de origem. Caso contrário, a entidade reaparecerá na próxima atualização do catálogo.',
     'unregisterEntityDialog.bootstrapState.advancedOptions': 'Opções avançadas',
@@ -78,16 +79,17 @@ export const catalogReactPtBR = createTranslationMessages({
       'Esta entidade não parece vir de uma localização registrada. Por isso, a única opção é excluí-la do catálogo.',
     'unregisterEntityDialog.unregisterState.title':
       'Esta ação cancelará o registro das seguintes entidades:',
-    'unregisterEntityDialog.unregisterState.subTitle':
-      'Localizadas em:',
+    'unregisterEntityDialog.unregisterState.subTitle': 'Localizadas em:',
     'unregisterEntityDialog.unregisterState.description':
       'Para desfazer, basta registrar a entidade novamente no {{appTitle}}.',
     'unregisterEntityDialog.unregisterState.unregisterButtonTitle':
       'Cancelar registro da localização',
-    'unregisterEntityDialog.unregisterState.advancedOptions': 'Opções avançadas',
+    'unregisterEntityDialog.unregisterState.advancedOptions':
+      'Opções avançadas',
     'unregisterEntityDialog.unregisterState.advancedDescription':
       'Você também pode excluir a própria entidade do catálogo. Faça isso apenas se souber que o arquivo do catálogo foi apagado ou movido da localização de origem. Caso contrário, a entidade reaparecerá na próxima atualização do catálogo.',
-    'unregisterEntityDialog.errorStateTitle': 'Erro interno: estado desconhecido',
+    'unregisterEntityDialog.errorStateTitle':
+      'Erro interno: estado desconhecido',
     'userListPicker.defaultOrgName': 'Empresa',
     'userListPicker.personalFilter.title': 'Pessoal',
     'userListPicker.personalFilter.ownedLabel': 'Meus',

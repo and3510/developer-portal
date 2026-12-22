@@ -42,6 +42,9 @@ catalog:
       target: ./examples/entities.yaml
 
     - type: file
+      target: ./examples/apps.yaml
+
+    - type: file
       target: ./examples/template/template.yaml
       rules:
         - allow: [Template]

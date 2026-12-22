@@ -1,9 +1,18 @@
 app:
-  title: Backstage
+  title: Portal Dev
   baseUrl: http://localhost:3000
 
 organization:
   name: Minha Organização
+
+# Acesso ao GitHub: usado para criar repositórios (template "Criar") e para
+# ler o catalog-info.yaml dos repositórios registrados no catálogo.
+# Defina GITHUB_TOKEN no .env (ver .env.example). Sem ele o portal funciona,
+# mas a publicação no GitHub falha.
+integrations:
+  github:
+    - host: github.com
+      token: ${GITHUB_TOKEN}
 
 backend:
   baseUrl: http://localhost:7007
@@ -38,6 +47,10 @@ catalog:
   locations:
     - type: file
       target: ../../examples/entities.yaml
+
+    # Aplicações de exemplo já ligadas entre si (para ver o Mapa funcionando)
+    - type: file
+      target: ../../examples/apps.yaml
 
     - type: file
       target: ../../examples/template/template.yaml

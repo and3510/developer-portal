@@ -1,21 +1,63 @@
 /*
- * Cor principal nos componentes novos do Backstage (@backstage/ui).
- * Os componentes antigos (Material UI) usam o tema em appTheme.ts.
+ * Cores dos componentes novos do Backstage (@backstage/ui), alinhadas ao
+ * tema estilo GitHub de appTheme.ts (paleta Primer).
  */
 :root,
 [data-theme-mode='light'] {
-  --bui-ring: #1f5493;
-  --bui-bg-app: #f7f7f7;
-  --bui-bg-solid: #1f5493;
-  --bui-bg-solid-hover: #163b68;
-  --bui-bg-solid-pressed: #102c4e;
-  --bui-bg-solid-disabled: #163b68;
+  --bui-font-regular: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
+    Helvetica, Arial, sans-serif;
+  --bui-bg-app: #ffffff;
+  --bui-bg-neutral-1: #ffffff;
+  --bui-bg-neutral-1-hover: #f6f8fa;
+  --bui-bg-neutral-1-pressed: #eff2f5;
+  --bui-bg-neutral-2: #f6f8fa;
+  --bui-bg-neutral-2-hover: #eff2f5;
+  --bui-bg-neutral-2-pressed: #e6eaef;
+  --bui-bg-neutral-3: #eff2f5;
+  --bui-bg-neutral-3-hover: #e6eaef;
+  --bui-bg-neutral-3-pressed: #e0e6eb;
+  --bui-bg-neutral-4: #e6eaef;
+  --bui-bg-neutral-4-hover: #e0e6eb;
+  --bui-bg-neutral-4-pressed: #dae0e7;
+  --bui-border-1: #d1d9e0;
+  --bui-border-2: #d1d9e0;
+  --bui-fg-primary: #1f2328;
+  --bui-fg-secondary: #59636e;
+  --bui-ring: #0969da;
+  --bui-bg-solid: #1f883d;
+  --bui-bg-solid-hover: #1c8139;
+  --bui-bg-solid-pressed: #197935;
+  --bui-bg-solid-disabled: #95d8a6;
 }
 
 [data-theme-mode='dark'] {
-  --bui-ring: #6b9bd2;
-  --bui-bg-solid: #1f5493;
-  --bui-bg-solid-hover: #2a6ab5;
-  --bui-bg-solid-pressed: #163b68;
-  --bui-bg-solid-disabled: #163b68;
+  --bui-bg-app: #0d1117;
+  --bui-bg-neutral-1: #0d1117;
+  --bui-bg-neutral-1-hover: #151b23;
+  --bui-bg-neutral-1-pressed: #212830;
+  --bui-bg-neutral-2: #151b23;
+  --bui-bg-neutral-2-hover: #212830;
+  --bui-bg-neutral-2-pressed: #262c36;
+  --bui-bg-neutral-3: #212830;
+  --bui-bg-neutral-3-hover: #262c36;
+  --bui-bg-neutral-3-pressed: #2a313c;
+  --bui-bg-neutral-4: #262c36;
+  --bui-bg-neutral-4-hover: #2a313c;
+  --bui-bg-neutral-4-pressed: #2f3742;
+  --bui-border-1: #3d444d;
+  --bui-border-2: #3d444d;
+  --bui-fg-primary: #f0f6fc;
+  --bui-fg-secondary: #9198a1;
+  --bui-ring: #4493f8;
+  --bui-bg-solid: #238636;
+  --bui-bg-solid-hover: #29903b;
+  --bui-bg-solid-pressed: #2e9a40;
+  --bui-bg-solid-disabled: #105823;
+}
+
+/* Cartões do @backstage/ui com borda fina, como os "Box" do GitHub. */
+.bui-Card {
+  border: 1px solid var(--bui-border-1);
+  border-radius: 6px;
+  box-shadow: none;
 }

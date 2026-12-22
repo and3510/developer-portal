@@ -1,0 +1,207 @@
+# Aplicações de exemplo ligadas entre si, para demonstrar o Mapa e o grafo de
+# relações. Pode apagar este arquivo (e a entrada dele no app-config.yaml)
+# quando tiver as suas próprias aplicações registradas.
+#
+# Tipos de ligação usados:
+#   system        -> a aplicação faz parte de um sistema (produto)
+#   dependsOn     -> usa outra aplicação ou recurso (banco, fila...)
+#   providesApis  -> expõe uma API
+#   consumesApis  -> chama a API de outra aplicação
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: loja-online
+  title: Loja online
+  description: Site de vendas, pedidos e catálogo de produtos
+spec:
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: plataforma
+  title: Plataforma
+  description: Serviços compartilhados (login, notificações)
+spec:
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: loja-web
+  title: Loja (site)
+  description: Site da loja, onde o cliente navega e faz pedidos
+spec:
+  type: website
+  lifecycle: production
+  owner: guests
+  system: loja-online
+  consumesApis: [catalogo-api, pedidos-api, auth-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: catalogo-service
+  title: Catálogo de produtos
+  description: Cadastro e busca de produtos
+spec:
+  type: service
+  lifecycle: production
+  owner: guests
+  system: loja-online
+  providesApis: [catalogo-api]
+  dependsOn: [resource:catalogo-db]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: pedidos-service
+  title: Pedidos
+  description: Criação e acompanhamento de pedidos
+spec:
+  type: service
+  lifecycle: production
+  owner: guests
+  system: loja-online
+  providesApis: [pedidos-api]
+  consumesApis: [auth-api, notificacoes-api]
+  dependsOn: [component:pagamentos-service, resource:pedidos-db]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: pagamentos-service
+  title: Pagamentos
+  description: Cobrança no cartão e Pix
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+  system: loja-online
+  dependsOn: [resource:fila-eventos]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: auth-service
+  title: Login
+  description: Autenticação de clientes e emissão de tokens
+spec:
+  type: service
+  lifecycle: production
+  owner: guests
+  system: plataforma
+  providesApis: [auth-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: notificacoes-service
+  title: Notificações
+  description: Envio de e-mails e push
+spec:
+  type: service
+  lifecycle: production
+  owner: guests
+  system: plataforma
+  providesApis: [notificacoes-api]
+  dependsOn: [resource:fila-eventos]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: catalogo-api
+  title: API de catálogo
+spec:
+  type: openapi
+  lifecycle: production
+  owner: guests
+  system: loja-online
+  definition: |
+    openapi: 3.0.0
+    info: { title: API de catálogo, version: 1.0.0 }
+    paths:
+      /produtos:
+        get: { summary: Lista produtos, responses: { '200': { description: OK } } }
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: pedidos-api
+  title: API de pedidos
+spec:
+  type: openapi
+  lifecycle: production
+  owner: guests
+  system: loja-online
+  definition: |
+    openapi: 3.0.0
+    info: { title: API de pedidos, version: 1.0.0 }
+    paths:
+      /pedidos:
+        post: { summary: Cria um pedido, responses: { '201': { description: Criado } } }
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: auth-api
+  title: API de login
+spec:
+  type: openapi
+  lifecycle: production
+  owner: guests
+  system: plataforma
+  definition: |
+    openapi: 3.0.0
+    info: { title: API de login, version: 1.0.0 }
+    paths:
+      /token:
+        post: { summary: Emite um token, responses: { '200': { description: OK } } }
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: notificacoes-api
+  title: API de notificações
+spec:
+  type: openapi
+  lifecycle: production
+  owner: guests
+  system: plataforma
+  definition: |
+    openapi: 3.0.0
+    info: { title: API de notificações, version: 1.0.0 }
+    paths:
+      /mensagens:
+        post: { summary: Envia uma mensagem, responses: { '202': { description: Aceita } } }
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: catalogo-db
+  title: Banco do catálogo
+spec:
+  type: database
+  owner: guests
+  system: loja-online
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: pedidos-db
+  title: Banco de pedidos
+spec:
+  type: database
+  owner: guests
+  system: loja-online
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: fila-eventos
+  title: Fila de eventos
+spec:
+  type: queue
+  owner: guests
+  system: plataforma
