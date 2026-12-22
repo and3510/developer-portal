@@ -1,0 +1,64 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-template
+kind: Template
+metadata:
+  name: exemplo-nodejs
+  title: Exemplo Node.js
+  description: Template de exemplo que gera um serviço Node.js simples a partir da pasta ./content.
+spec:
+  owner: user:guest
+  type: service
+
+  # Parâmetros: geram o formulário na tela "Criar..."
+  parameters:
+    - title: Informações do serviço
+      required:
+        - formStartTime
+        - name
+      properties:
+        formStartTime:
+          title: Início do formulário
+          type: number
+          ui:field: TimerField
+
+        name:
+          title: Nome
+          type: string
+          # Converte maiúsculas para minúsculas e _ para - (ver NomeNormalizadoField no app)
+          ui:field: NomeNormalizado
+          description: Nome único do componente, sem espaços ou acentos
+          ui:placeholder: 'ex: meu-servico'
+          ui:autofocus: true
+          pattern: '^[a-z0-9-]+$'
+          patternErrorMessage: O nome deve conter apenas letras minúsculas, números e hífen (-).
+
+  # Passos executados no backend do scaffolder.
+  steps:
+    - id: fetch-base
+      name: Gerar arquivos
+      action: fetch:template
+      input:
+        url: ./content
+        values:
+          name: ${{ parameters.name }}
+
+    # Mostra os arquivos gerados no log da tarefa. Para publicar num repositório,
+    # instale o módulo do seu provedor (ex.: publish:github) e troque este passo.
+    - id: log
+      name: Listar arquivos gerados
+      action: debug:log
+      input:
+        listWorkspace: true
+
+    - id: calculate-total-time
+      name: Calcular tempo total
+      action: util:calculate-time
+      input:
+        startTime: ${{ parameters.formStartTime }}
+
+  output:
+    text:
+      - title: Resultado
+        content: |
+          Arquivos de **${{ parameters.name }}** gerados em
+          ${{ steps['calculate-total-time'].output.totalTimeSeconds }} segundos.

@@ -1,0 +1,53 @@
+app:
+  title: Backstage
+  baseUrl: http://localhost:3000
+
+organization:
+  name: Minha Organização
+
+backend:
+  baseUrl: http://localhost:7007
+  listen:
+    port: 7007
+    # host: 0.0.0.0  # descomente para aceitar conexões externas
+  csp:
+    connect-src: ["'self'", 'http:', 'https:']
+    # Por padrão o Backstage manda "upgrade-insecure-requests", que faz o
+    # navegador buscar JS/CSS via https. Acessando por http (ex.: IP:7007 sem
+    # TLS) os arquivos não carregam e a página fica em branco. Com HTTPS não
+    # faz diferença: todos os arquivos vêm do próprio servidor.
+    upgrade-insecure-requests: false
+  cors:
+    origin: http://localhost:3000
+    methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
+    credentials: true
+  database:
+    client: better-sqlite3
+    connection: ':memory:'
+
+auth:
+  providers:
+    guest: {}
+
+catalog:
+  import:
+    entityFilename: catalog-info.yaml
+    pullRequestBranchName: backstage-integration
+  rules:
+    - allow: [Component, System, API, Resource, Location, Group, User]
+  locations:
+    - type: file
+      target: ../../examples/entities.yaml
+
+    - type: file
+      target: ../../examples/template/template.yaml
+      rules:
+        - allow: [Template]
+
+    - type: file
+      target: ../../examples/org.yaml
+      rules:
+        - allow: [User, Group]
+
+permission:
+  enabled: true

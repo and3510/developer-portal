@@ -1,0 +1,17 @@
+.git
+# .yarn/cache
+# .yarn/install-state.gz
+node_modules
+# packages/*/src
+packages/*/node_modules
+
+# plugins
+# *.local.yaml
+
+dist
+dist-types
+build
+# Configuração local e segredos de desenvolvimento não entram na imagem
+.env
+.env.*
+*.local.yaml

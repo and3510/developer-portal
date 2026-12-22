@@ -1,0 +1,21 @@
+/*
+ * Cor principal nos componentes novos do Backstage (@backstage/ui).
+ * Os componentes antigos (Material UI) usam o tema em appTheme.ts.
+ */
+:root,
+[data-theme-mode='light'] {
+  --bui-ring: #1f5493;
+  --bui-bg-app: #f7f7f7;
+  --bui-bg-solid: #1f5493;
+  --bui-bg-solid-hover: #163b68;
+  --bui-bg-solid-pressed: #102c4e;
+  --bui-bg-solid-disabled: #163b68;
+}
+
+[data-theme-mode='dark'] {
+  --bui-ring: #6b9bd2;
+  --bui-bg-solid: #1f5493;
+  --bui-bg-solid-hover: #2a6ab5;
+  --bui-bg-solid-pressed: #163b68;
+  --bui-bg-solid-disabled: #163b68;
+}

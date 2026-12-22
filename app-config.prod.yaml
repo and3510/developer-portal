@@ -1,0 +1,52 @@
+# PRODUÇÃO — carregado por cima do app-config.yaml (ver Dockerfile).
+# Os valores ${...} vêm de variáveis de ambiente (veja .env.example).
+
+app:
+  # URL pública pela qual o navegador acessa o Backstage.
+  baseUrl: ${APP_BASE_URL}
+
+backend:
+  baseUrl: ${APP_BASE_URL}
+  # Aceita conexões em todas as interfaces (necessário dentro do container).
+  listen: ':7007'
+  cors:
+    origin: ${APP_BASE_URL}
+    methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
+    credentials: true
+
+  # config options: https://node-postgres.com/apis/client
+  database:
+    client: pg
+    connection:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      # https://node-postgres.com/features/ssl
+      # ssl:
+      #   ca:
+      #     $file: <file-path>/ca/server.crt
+
+auth:
+  providers:
+    guest:
+      # O login de convidado é recusado com NODE_ENV=production, a menos que seja
+      # liberado aqui. Qualquer pessoa que abrir a página entra como "guest":
+      # troque por um provedor de login de verdade antes de expor na internet.
+      dangerouslyAllowOutsideDevelopment: true
+
+catalog:
+  # No container os exemplos ficam em ./examples (não em ../../examples).
+  locations:
+    - type: file
+      target: ./examples/entities.yaml
+
+    - type: file
+      target: ./examples/template/template.yaml
+      rules:
+        - allow: [Template]
+
+    - type: file
+      target: ./examples/org.yaml
+      rules:
+        - allow: [User, Group]
